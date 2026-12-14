@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- Meta tags obrigatórias Apple iOS Web App (Modo Standalone Tela Cheia) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Audi B5 VDO" />
+  <meta name="theme-color" content="#08080a" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Audi B5 VDO</title>
+
+  <!-- Links dinâmicos preenchidos automaticamente via Script antes da renderização -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" />
+  <link id="favicon-link" rel="icon" type="image/png" />
+  <link id="manifest-link" rel="manifest" />
+
+  <script>
+    /* Geração imediata do Ícone 512x512 VDO Audi e do Web App Manifest antes do carregamento do iOS */
+    (function bootstrapApplePwaAssets() {
+      try {
+        const size = 512;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
+
+        // Fundo preto fosco sólido (sem transparência para o iOS não preencher com branco)
+        g.fillStyle = '#08080a';
+        g.fillRect(0, 0, size, size);
+
+        // Brilho radial vermelho sutil
+        const bgGlow = g.createRadialGradient(cx, cy, 40, cx, cy, 240);
+        bgGlow.addColorStop(0, 'rgba(255, 36, 36, 0.16)');
+        bgGlow.addColorStop(1, 'rgba(8, 8, 10, 0)');
+        g.fillStyle = bgGlow;
+        g.fillRect(0, 0, size, size);
+
+        // Aro metálico escuro escovado
+        const bezelGrad = g.createLinearGradient(40, 40, 472, 472);
+        bezelGrad.addColorStop(0, '#36363e');
+        bezelGrad.addColorStop(0.5, '#141418');
+        bezelGrad.addColorStop(1, '#2a2a32');
+        g.beginPath();
+        g.arc(cx, cy, 218, 0, Math.PI * 2);
+        g.fillStyle = bezelGrad;
+        g.fill();
+
+        // Miolo preto profundo do mostrador
+        g.beginPath();
+        g.arc(cx, cy, 198, 0, Math.PI * 2);
+        g.fillStyle = '#070709';
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = '#24242b';
+        g.stroke();
+
+        // Escala vermelha iluminada VDO (135° a 405°)
+        const startA = (135 * Math.PI) / 180;
+        const endA = (405 * Math.PI) / 180;
+        const sweepA = endA - startA;
+        for (let i = 0; i <= 26; i++) {
+          const a = startA + (i / 26) * sweepA;
+          const isMajor = i % 2 === 0;
+          const rOut = 186;
+          const rIn = isMajor ? 160 : 172;
+          g.beginPath();
+          g.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn);
+          g.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut);
+          g.strokeStyle = isMajor ? '#ff2424' : 'rgba(255, 36, 36, 0.5)';
+          g.lineWidth = isMajor ? 5 : 2.5;
+          g.stroke();
+        }
+
+        // Tipografia emblema AUDI B5 / VDO
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = '#f4f4f6';
+        g.font = '800 34px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
+        g.fillText('AUDI B5', cx, cy - 68);
+
+        g.fillStyle = '#ff2424';
+        g.font = '800 44px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
+        g.fillText('VDO', cx, cy - 22);
+
+        // Ponteiro vermelho VDO apontando para ~140 km/h
+        const needleA = startA + 0.56 * sweepA;
+        g.save();
+        g.translate(cx, cy);
+        g.rotate(needleA);
+        g.beginPath();
+        g.moveTo(-36, -6);
+        g.lineTo(166, -2);
+        g.lineTo(166, 2);
+        g.lineTo(-36, 6);
+        g.closePath();
+        g.fillStyle = '#ff2424';
+        g.shadowColor = 'rgba(255, 36, 36, 0.85)';
+        g.shadowBlur = 16;
+        g.fill();
+        g.restore();
+
+        // Calota central
+        g.beginPath();
+        g.arc(cx, cy, 24, 0, Math.PI * 2);
+        g.fillStyle = '#16161a';
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = '#484852';
+        g.stroke();
+
+        // Mini visor LCD VDO inferior no ícone
+        g.fillStyle = '#2a0404';
+        g.fillRect(cx - 74, cy + 72, 148, 36);
+        g.strokeStyle = '#6b1414';
+        g.lineWidth = 2;
+        g.strokeRect(cx - 74, cy + 72, 148, 36);
+        g.fillStyle = '#ff2e2e';
+        g.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+        g.fillText('2.8 V6 GPS', cx, cy + 91);
+
+        const iconDataUrl = c.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        const favLink = document.getElementById('favicon-link');
+        if (appleLink) appleLink.href = iconDataUrl;
+        if (favLink) favLink.href = iconDataUrl;
+
+        // Web App Manifest dinâmico
+        const manifestObj = {
+          name: 'Audi A4 B5 2.8 V6 — Painel VDO GPS',
+          short_name: 'Audi B5 VDO',
+          description: 'Painel de telemetria GPS e hodômetro clássico VDO para Audi A4 B5 2.8 V6 12v',
+          start_url: window.location.href,
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#08080a',
+          theme_color: '#08080a',
+          icons: [
+            {
+              src: iconDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable',
+            },
+          ],
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('manifest-link');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (_) {
+        // Fallback seguro caso canvas esteja restrito
+      }
+    })();
+  </script>
+
+  <style>
+    /* Reset e variáveis de design VDO Audi A4 B5 (100% autocontido, zero dependências externas) */
+    :root {
+      --bg-void: #08080a;
+      --surface-dark: #101014;
+      --surface-card: #131318;
+      --border-subtle: #23232b;
+      --vdo-red: #ff2424;
+      --vdo-red-bright: #ff3b30;
+      --vdo-lcd-bg: #2a0404;
+      --vdo-lcd-border: #5a1212;
+      --text-primary: #f4f4f6;
+      --text-muted: #8e8e98;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Container principal adaptado para 100dvh do iPhone SE (3ª geração) e notch/home indicator */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 auto;
+      padding-top: max(8px, env(safe-area-inset-top));
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      background: radial-gradient(circle at 50% 34%, #131318 0%, #08080a 78%);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Cabeçalho discreto */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .audi-rings {
+      width: 30px;
+      height: 12px;
+      color: var(--vdo-red);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #101014;
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #b4b4be;
+    }
+
+    .btn-install-help {
+      cursor: pointer;
+      background: rgba(255, 36, 36, 0.14);
+      border: 1px solid rgba(255, 36, 36, 0.42);
+      color: #ff6b6b;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-install-help:active {
+      transform: scale(0.95);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #52525b;
+      flex-shrink: 0;
+    }
+
+    .status-dot.searching {
+      background: #f59e0b;
+      animation: blinkDot 1.1s infinite ease-in-out;
+    }
+
+    .status-dot.active {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    }
+
+    .status-dot.sim {
+      background: var(--vdo-red);
+      box-shadow: 0 0 8px rgba(255, 36, 36, 0.85);
+      animation: blinkDot 1.2s infinite ease-in-out;
+    }
+
+    .status-dot.error {
+      background: var(--vdo-red);
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* Barra de status PWA/Offline & Alerta inline */
+    .sub-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: rgba(18, 18, 23, 0.9);
+      border: 1px solid #1e1e26;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: #8e8e98;
+      flex-shrink: 0;
+    }
+
+    .pwa-tag {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(127, 17, 17, 0.45);
+      border: 1px solid rgba(255, 36, 36, 0.45);
+      color: #fecaca;
+      font-size: 10.5px;
+      line-height: 1.3;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .alert-banner.visible {
+      display: block;
+    }
+
+    /* 2. Velocímetro Analógico Redondo Clássico VDO */
+    .dial-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    .vdo-bezel {
+      height: 100%;
+      max-height: 300px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(145deg, #2b2b33 0%, #0f0f13 48%, #222229 100%);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vdo-well {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 46%, #141418 0%, #08080a 74%, #040405 100%);
+      box-shadow:
+        inset 0 6px 18px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 1.5px #1f1f26;
+    }
+
+    #vdo-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Bloco Digital Central + Visor LCD VDO Duplo Integrado */
+    .dial-lower-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8.5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .center-digital-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+
+    .center-speed-num {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 36, 36, 0.4);
+    }
+
+    .center-speed-unit {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--vdo-red);
+    }
+
+    /* Visor LCD VDO retroiluminado em vermelho escuro (#2a0404) com borda chanfrada */
+    .vdo-lcd-cluster {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vdo-lcd-screen {
+      background: linear-gradient(180deg, #320505 0%, #2a0404 55%, #1d0202 100%);
+      border: 2px solid var(--vdo-lcd-border);
+      border-top-color: #170202;
+      border-left-color: #1c0303;
+      border-right-color: #6e1717;
+      border-bottom-color: #7a1a1a;
+      border-radius: 7px;
+      padding: 4px 8px;
+      min-width: 118px;
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.9),
+        0 0 10px rgba(255, 36, 36, 0.22);
+    }
+
+    .lcd-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-odo-edit {
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 75, 75, 0.4);
+      color: #ff8585;
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: transform 0.08s ease;
+    }
+
+    .btn-odo-edit:active {
+      transform: scale(0.92);
+    }
+
+    .lcd-digits-total {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.13em;
+      color: #ff3030;
+      text-shadow: 0 0 8px rgba(255, 48, 48, 0.7);
+    }
+
+    .lcd-row-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 3px;
+      padding-top: 2px;
+      border-top: 1px solid rgba(255, 48, 48, 0.2);
+    }
+
+    .lcd-trip-label {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(255, 110, 110, 0.8);
+    }
+
+    .lcd-digits-trip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.11em;
+      color: #ff3030;
+      text-shadow: 0 0 7px rgba(255, 48, 48, 0.65);
+    }
+
+    /* Pino físico redondo de reset do Trip VDO (0.0) */
+    .vdo-pin-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .vdo-reset-pin {
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #52525b;
+      background: radial-gradient(circle at 35% 30%, #4a4a54 0%, #1b1b20 65%, #0b0b0e 100%);
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .vdo-reset-pin:active {
+      transform: scale(0.88) translateY(1.5px);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    .vdo-reset-pin::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #71717a;
+    }
+
+    .vdo-pin-caption {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 3. Computador de Bordo FIS (4 cards compactos 2x2) */
+    .fis-module {
+      background: linear-gradient(180deg, #150505 0%, #0d0303 100%);
+      border: 1.5px solid #3c1111;
+      border-radius: 14px;
+      padding: 7px 9px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+      flex-shrink: 0;
+    }
+
+    .fis-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 36, 36, 0.18);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: rgba(255, 95, 95, 0.85);
+    }
+
+    .fis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .fis-card {
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 36, 36, 0.18);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .fis-label {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 130, 130, 0.72);
+      text-transform: uppercase;
+    }
+
+    .fis-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ff3329;
+      text-shadow: 0 0 8px rgba(255, 51, 41, 0.42);
+      margin-top: 1px;
+    }
+
+    .fis-unit {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(255, 120, 120, 0.75);
+      margin-left: 2px;
+    }
+
+    .btn-fis-mini {
+      cursor: pointer;
+      background: rgba(255, 36, 36, 0.14);
+      border: 1px solid rgba(255, 36, 36, 0.38);
+      color: #ff8585;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 7px;
+      transition: transform 0.08s ease;
+    }
+
+    .btn-fis-mini:active {
+      transform: scale(0.93);
+    }
+
+    .compass-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 36, 36, 0.16);
+      border: 1px solid rgba(255, 36, 36, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff4d4d;
+    }
+
+    /* 4. Barra inferior fixa e ergonômica */
+    .bottom-controls {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 0.9fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 6px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-align: center;
+      transition: transform 0.09s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gps-start {
+      background: var(--vdo-red);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(255, 36, 36, 0.38);
+    }
+
+    .btn-gps-stop {
+      background: transparent;
+      color: var(--vdo-red);
+      border: 2px solid var(--vdo-red);
+    }
+
+    .btn-sim {
+      background: #141419;
+      color: #e4e4e7;
+      border: 1px solid #2b2b35;
+    }
+
+    .btn-sim.active {
+      background: rgba(255, 36, 36, 0.18);
+      border-color: var(--vdo-red);
+      color: #ff7a7a;
+    }
+
+    .btn-reset-fis {
+      background: #101014;
+      color: #9ca3af;
+      border: 1px solid #24242d;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    /* Modais nativos inline (Edição Hodômetro & Guia Instalação iPhone) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #121217;
+      border: 1.5px solid #4a1515;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--vdo-red);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d4d4d8;
+      margin-bottom: 12px;
+    }
+
+    .modal-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-steps li {
+      background: #0a0a0d;
+      border: 1px solid #22222a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: #e4e4e7;
+    }
+
+    .modal-steps strong {
+      color: #ff5252;
+    }
+
+    .odo-input-field {
+      width: 100%;
+      background: #220404;
+      border: 1.5px solid #6b1616;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #ff3030;
+      outline: none;
+      margin-bottom: 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .modal-btn-cancel {
+      background: #1c1c22;
+      color: #d4d4d8;
+    }
+
+    .modal-btn-confirm {
+      background: var(--vdo-red);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+
+    <!-- 1. Cabeçalho Discreto -->
+    <header class="top-header">
+      <div class="brand-group">
+        <!-- 4 Argolas Audi em SVG nativo -->
+        <svg class="audi-rings" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true">
+          <circle cx="13" cy="12" r="8" />
+          <circle cx="25.5" cy="12" r="8" />
+          <circle cx="38.5" cy="12" r="8" />
+          <circle cx="51" cy="12" r="8" />
+        </svg>
+        <div>
+          <span class="brand-title">AUDI A4 B5 • 2.8 V6 12V</span>
+          <span class="brand-sub">PNEU 245/40 R20 • Ø 704 MM</span>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <button id="btn-open-install" type="button" class="btn-install-help">Instalar no iPhone</button>
+        <div class="pill" title="Status do satélite GPS">
+          <span id="gps-dot" class="status-dot"></span>
+          <span id="gps-status-text" class="tabular">GPS OFF</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Indicador de modo PWA / Offline e Wake Lock -->
+    <div class="sub-strip">
+      <span id="pwa-status-label" class="pwa-tag">VERIFICANDO MODO OFFLINE...</span>
+      <span id="wakelock-label">TELA: AUTO</span>
+    </div>
+
+    <!-- Alerta inline (sem alert()) -->
+    <div id="inline-alert" class="alert-banner"></div>
+
+    <!-- 2. Velocímetro Analógico Redondo Clássico VDO (0–260 km/h) -->
+    <section class="dial-stage" aria-label="Velocímetro Analógico VDO">
+      <div class="vdo-bezel">
+        <div class="vdo-well">
+          <canvas id="vdo-canvas"></canvas>
+
+          <!-- Display Digital Central + Visor LCD VDO Duplo Integrado -->
+          <div class="dial-lower-overlay">
+            <div class="center-digital-readout">
+              <span id="digital-speed" class="center-speed-num tabular">0</span>
+              <span class="center-speed-unit">KM/H</span>
+            </div>
+
+            <div class="vdo-lcd-cluster">
+              <div class="vdo-lcd-screen">
+                <!-- Linha superior: Hodômetro total 6 dígitos inteiros + EDIT -->
+                <div class="lcd-row-top">
+                  <button id="btn-edit-odo" type="button" class="btn-odo-edit" title="Editar quilometragem total">EDIT</button>
+                  <span id="lcd-total-odo" class="lcd-digits-total tabular">000000</span>
+                </div>
+                <!-- Linha inferior: TRIP 000.0 -->
+                <div class="lcd-row-bottom">
+                  <span class="lcd-trip-label">TRIP</span>
+                  <span id="lcd-trip-odo" class="lcd-digits-trip tabular">000.0</span>
+                </div>
+              </div>
+
+              <!-- Pino físico redondo de reset do Trip VDO (0.0) -->
+              <div class="vdo-pin-wrapper">
+                <button id="btn-reset-trip" type="button" class="vdo-reset-pin" aria-label="Zerar Trip VDO" title="Zerar Trip VDO"></button>
+                <span class="vdo-pin-caption">0.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Computador de Bordo FIS (4 cards compactos 2x2) -->
+    <section class="fis-module" aria-label="Computador de Bordo FIS">
+      <div class="fis-header">
+        <span>FIS • TELEMETRIA GPS</span>
+        <span>VDO CLUSTER</span>
+      </div>
+
+      <div class="fis-grid">
+        <!-- Card 1: V. MÁX com reset individual -->
+        <div class="fis-card">
+          <div>
+            <div class="fis-label">V. MÁX</div>
+            <div class="fis-value tabular"><span id="fis-vmax">0</span><span class="fis-unit">km/h</span></div>
+          </div>
+          <button id="btn-reset-vmax" type="button" class="btn-fis-mini">ZERAR</button>
+        </div>
+
+        <!-- Card 2: V. MÉD em movimento -->
+        <div class="fis-card">
+          <div>
+            <div class="fis-label">V. MÉD MOV.</div>
+            <div class="fis-value tabular"><span id="fis-vavg">0.0</span><span class="fis-unit">km/h</span></div>
+          </div>
+        </div>
+
+        <!-- Card 3: TEMPO em movimento -->
+        <div class="fis-card">
+          <div>
+            <div class="fis-label">TEMPO MOV.</div>
+            <div id="fis-time" class="fis-value tabular">00:00:00</div>
+          </div>
+        </div>
+
+        <!-- Card 4: ALTITUDE / GPS (Altitude + Precisão + Bússola) -->
+        <div class="fis-card">
+          <div>
+            <div class="fis-label">ALT / GPS <span id="fis-acc" class="tabular">±--m</span></div>
+            <div class="fis-value tabular"><span id="fis-alt">--</span><span class="fis-unit">m</span></div>
+          </div>
+          <span id="fis-compass" class="compass-badge tabular">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Barra Inferior Fixa e Ergonômica -->
+    <footer class="bottom-controls">
+      <button id="btn-gps" type="button" class="ctrl-btn btn-gps-start">INICIAR GPS</button>
+      <button id="btn-sim" type="button" class="ctrl-btn btn-sim">SIMULAR</button>
+      <button id="btn-reset-fis" type="button" class="ctrl-btn btn-reset-fis">RESET FIS</button>
+    </footer>
+
+  </main>
+
+  <!-- Modal Inline: Sincronizar Hodômetro Total (6 dígitos) -->
+  <div id="modal-odo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-odo-title">
+    <div class="modal-card">
+      <div id="modal-odo-title" class="modal-title">Sincronizar Hodômetro VDO</div>
+      <p class="modal-desc">
+        Digite a quilometragem total atual do seu Audi A4 B5 (0 a 999999 km) para sincronizar o visor LCD:
+      </p>
+      <input id="input-odo" type="number" inputmode="numeric" min="0" max="999999" step="1" class="odo-input-field" placeholder="185400" />
+      <div class="modal-actions">
+        <button id="btn-cancel-odo" type="button" class="modal-btn modal-btn-cancel">CANCELAR</button>
+        <button id="btn-save-odo" type="button" class="modal-btn modal-btn-confirm">SALVAR KM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Inline: Instruções de Instalação PWA no iPhone SE -->
+  <div id="modal-install" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="modal-card">
+      <div id="modal-install-title" class="modal-title">Instalar App no iPhone</div>
+      <p class="modal-desc">
+        Para rodar em tela cheia sem barras do Safari e 100% offline no carro:
+      </p>
+      <ol class="modal-steps">
+        <li><strong>1.</strong> Abra este arquivo via endereço <strong>https://</strong> no <strong>Safari</strong> do iPhone (o iOS exige HTTPS para liberar o GPS e o modo offline).</li>
+        <li><strong>2.</strong> Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior do Safari).</li>
+        <li><strong>3.</strong> Role para baixo e toque em <strong>Adicionar à Tela de Início</strong> (mantenha <em>Abrir como App Web</em> ativado) e confirme em <strong>Adicionar</strong>.</li>
+        <li><strong>4.</strong> Abra o ícone <strong>Audi B5 VDO</strong> criado na tela inicial: ele abrirá em tela cheia e funcionará sem internet.</li>
+      </ol>
+      <button id="btn-close-install" type="button" class="modal-btn modal-btn-confirm" style="width: 100%;">ENTENDI</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. MOTOR PWA OFFLINE AUTOMÁTICO (Service Worker via Blob + Cache Storage)
+       * ========================================================================= */
+      const CACHE_NAME = 'audi-b5-vdo-pwa-v1';
+      const STORAGE_SNAPSHOT_KEY = 'audi_b5_vdo_html_snapshot_v1';
+      const STORAGE_ODO_TOTAL_KEY = 'audi_b5_vdo_total_km_v1';
+      const STORAGE_ODO_TRIP_KEY = 'audi_b5_vdo_trip_km_v1';
+
+      const pwaStatusEl = document.getElementById('pwa-status-label');
+      const btnOpenInstall = document.getElementById('btn-open-install');
+
+      function detectStandaloneAndOffline() {
+        const isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+
+        if (isStandalone) {
+          pwaStatusEl.textContent = 'MODO TELA CHEIA ATIVO • OFFLINE PRONTO';
+          btnOpenInstall.style.display = 'none';
+        } else {
+          pwaStatusEl.textContent = 'APP PRONTO OFFLINE';
+        }
+
+        // Salva snapshot do HTML no localStorage como camada extra de resiliência offline
+        try {
+          localStorage.setItem(STORAGE_SNAPSHOT_KEY, document.documentElement.outerHTML);
+        } catch (_) {
+          // Ignora se quota estiver cheia
+        }
+      }
+
+      async function registerOfflineServiceWorker() {
+        // Cache Storage direto da página atual quando em contexto seguro (HTTPS / localhost)
+        if ('caches' in window && window.isSecureContext) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            const htmlResponse = new Response(
+              '<!DOCTYPE html>\n' + document.documentElement.outerHTML,
+              { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+            );
+            await cache.put(window.location.href, htmlResponse);
+          } catch (_) {
+            // Ignora em contextos restritos
+          }
+        }
+
+        // Registro do Service Worker via Blob URL em contexto seguro
+        if ('serviceWorker' in navigator && window.isSecureContext) {
+          try {
+            const swCode = `
+              const CACHE_NAME = '${CACHE_NAME}';
+              self.addEventListener('install', (event) => {
+                self.skipWaiting();
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  caches.match(event.request).then((cached) => {
+                    if (cached) return cached;
+                    return fetch(event.request)
+                      .then((networkRes) => {
+                        if (networkRes && networkRes.status === 200) {
+                          const clone = networkRes.clone();
+                          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+                        }
+                        return networkRes;
+                      })
+                      .catch(() => caches.match(event.request));
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            await navigator.serviceWorker.register(swUrl);
+          } catch (_) {
+            // Alguns navegadores restringem escopo de SW via Blob; Cache Storage + localStorage já garantem offline
+          }
+        }
+      }
+
+      /* =========================================================================
+       * 2. ESTADO DO PAINEL VDO & TELEMETRIA GPS (Sem marchas, sem diferencial, sem RPM)
+       * ========================================================================= */
+      const DIAL_MAX_KMH = 260;
+      const NOISE_FLOOR_KMH = 1.5; // Filtro de ruído GPS parado
+      const MOVING_THRESHOLD_KMH = 2.0;
+      const MAX_ACCURACY_M = 45;
+
+      function readStoredFloat(key, fallback) {
+        try {
+          const parsed = parseFloat(localStorage.getItem(key));
+          return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeStoredFloat(key, value) {
+        try {
+          localStorage.setItem(key, value.toFixed(4));
+        } catch (_) {
+          // Ignora silenciosamente
+        }
+      }
+
+      const state = {
+        gpsActive: false,
+        watchId: null,
+        simActive: false,
+        simTimer: null,
+        simTimeSec: 0,
+
+        targetSpeedKmh: 0,
+        needleSpeedKmh: 0,
+
+        totalOdoKm: readStoredFloat(STORAGE_ODO_TOTAL_KEY, 0),
+        tripOdoKm: readStoredFloat(STORAGE_ODO_TRIP_KEY, 0),
+
+        maxSpeedKmh: 0,
+        movingSeconds: 0,
+        movingDistanceKm: 0,
+
+        altitudeM: null,
+        accuracyM: null,
+        headingDeg: null,
+
+        lastLat: null,
+        lastLon: null,
+        lastTsMs: null,
+        wakeLock: null,
+      };
+
+      const ui = {
+        canvas: document.getElementById('vdo-canvas'),
+        digitalSpeed: document.getElementById('digital-speed'),
+        lcdTotalOdo: document.getElementById('lcd-total-odo'),
+        lcdTripOdo: document.getElementById('lcd-trip-odo'),
+        fisVmax: document.getElementById('fis-vmax'),
+        fisVavg: document.getElementById('fis-vavg'),
+        fisTime: document.getElementById('fis-time'),
+        fisAlt: document.getElementById('fis-alt'),
+        fisAcc: document.getElementById('fis-acc'),
+        fisCompass: document.getElementById('fis-compass'),
+        gpsDot: document.getElementById('gps-dot'),
+        gpsStatusText: document.getElementById('gps-status-text'),
+        wakelockLabel: document.getElementById('wakelock-label'),
+        inlineAlert: document.getElementById('inline-alert'),
+        btnGps: document.getElementById('btn-gps'),
+        btnSim: document.getElementById('btn-sim'),
+        btnResetFis: document.getElementById('btn-reset-fis'),
+        btnResetTrip: document.getElementById('btn-reset-trip'),
+        btnResetVmax: document.getElementById('btn-reset-vmax'),
+        btnEditOdo: document.getElementById('btn-edit-odo'),
+        modalOdo: document.getElementById('modal-odo'),
+        inputOdo: document.getElementById('input-odo'),
+        btnCancelOdo: document.getElementById('btn-cancel-odo'),
+        btnSaveOdo: document.getElementById('btn-save-odo'),
+        modalInstall: document.getElementById('modal-install'),
+        btnCloseInstall: document.getElementById('btn-close-install'),
+      };
+
+      const ctx = ui.canvas.getContext('2d');
+
+      function showBannerAlert(text) {
+        if (!text) {
+          ui.inlineAlert.classList.remove('visible');
+          ui.inlineAlert.textContent = '';
+          return;
+        }
+        ui.inlineAlert.textContent = text;
+        ui.inlineAlert.classList.add('visible');
+      }
+
+      /* Wake Lock para manter a tela do iPhone SE acesa no painel */
+      async function setScreenWakeLock(enable) {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          if (enable && !state.wakeLock) {
+            state.wakeLock = await navigator.wakeLock.request('screen');
+            ui.wakelockLabel.textContent = 'TELA: ACESA';
+            ui.wakelockLabel.style.color = '#ff6b6b';
+            state.wakeLock.addEventListener('release', () => {
+              state.wakeLock = null;
+              ui.wakelockLabel.textContent = 'TELA: AUTO';
+              ui.wakelockLabel.style.color = '';
+            });
+          } else if (!enable && state.wakeLock) {
+            await state.wakeLock.release();
+            state.wakeLock = null;
+          }
+        } catch (_) {
+          // Silencioso caso o iOS restrinja em modo Pouca Energia
+        }
+      }
+
+      /* =========================================================================
+       * 3. CÁLCULOS GEOGRÁFICOS E FORMATAÇÃO
+       * ========================================================================= */
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function calcBearingDeg(lat1, lon1, lat2, lon2) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const toDeg = (rad) => (rad * 180) / Math.PI;
+        const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+        const x =
+          Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+          Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      function degToCompass(deg) {
+        if (deg === null || deg === undefined || isNaN(deg)) return '--';
+        const sectors = ['N', 'NE', 'L', 'SE', 'S', 'SO', 'O', 'NO'];
+        return sectors[Math.round(((deg % 360) / 45)) % 8];
+      }
+
+      function formatHMS(secTotal) {
+        const s = Math.floor(secTotal);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return (
+          String(h).padStart(2, '0') +
+          ':' +
+          String(m).padStart(2, '0') +
+          ':' +
+          String(sec).padStart(2, '0')
+        );
+      }
+
+      /* =========================================================================
+       * 4. DESENHO RETINA DO VELOCÍMETRO ANALÓGICO VDO (0–260 KM/H)
+       * ========================================================================= */
+      function resizeVdoCanvas() {
+        const rect = ui.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        ui.canvas.width = Math.round(rect.width * dpr);
+        ui.canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderVdoDial(speedKmh) {
+        const w = ui.canvas.clientWidth;
+        const h = ui.canvas.clientHeight;
+        if (!w || !h) return;
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = Math.min(cx, cy) - 3;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const startAngle = (135 * Math.PI) / 180;
+        const endAngle = (405 * Math.PI) / 180;
+        const sweepAngle = endAngle - startAngle;
+
+        // Arco fino de contorno da escala
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 3, startAngle, endAngle);
+        ctx.strokeStyle = 'rgba(255, 36, 36, 0.22)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+
+        // Marcações de 10 em 10 km/h (destaque a cada 20 km/h) de 0 a 260 km/h
+        for (let spd = 0; spd <= DIAL_MAX_KMH; spd += 10) {
+          const frac = spd / DIAL_MAX_KMH;
+          const angle = startAngle + frac * sweepAngle;
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+          const isMajor20 = spd % 20 === 0;
+
+          const rOuter = r - 6;
+          const rInner = isMajor20 ? r - 20 : r - 13;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx + cos * rInner, cy + sin * rInner);
+          ctx.lineTo(cx + cos * rOuter, cy + sin * rOuter);
+          ctx.strokeStyle = isMajor20 ? '#ff2424' : 'rgba(255, 45, 45, 0.65)';
+          ctx.lineWidth = isMajor20 ? 2.5 : 1.5;
+          if (isMajor20) {
+            ctx.shadowColor = 'rgba(255, 36, 36, 0.65)';
+            ctx.shadowBlur = 6;
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Números iluminados em vermelho vivo VDO a cada 20 km/h
+          if (isMajor20) {
+            const rNum = r - 33;
+            const nx = cx + cos * rNum;
+            const ny = cy + sin * rNum;
+            const fontSize = Math.max(10, Math.round(r * 0.092));
+
+            ctx.save();
+            ctx.font = `700 ${fontSize}px ui-monospace, "SF Mono", Menlo, monospace`;
+            ctx.fillStyle = '#ff2828';
+            ctx.shadowColor = 'rgba(255, 36, 36, 0.55)';
+            ctx.shadowBlur = 7;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(spd), nx, ny);
+            ctx.restore();
+          }
+        }
+
+        // Logotipo clássico 'VDO' e medida calibrada no quadrante superior
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const logoSize = Math.max(11, Math.round(r * 0.095));
+        ctx.font = `800 ${logoSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = 'rgba(244, 244, 246, 0.85)';
+        ctx.fillText('VDO', cx, cy - r * 0.35);
+
+        const subSize = Math.max(7.5, Math.round(r * 0.052));
+        ctx.font = `700 ${subSize}px ui-monospace, "SF Mono", Menlo, monospace`;
+        ctx.fillStyle = 'rgba(255, 65, 65, 0.85)';
+        ctx.fillText('245/40 R20', cx, cy - r * 0.22);
+        ctx.restore();
+
+        // Ponteiro luminoso vermelho VDO com contrapeso preto fosco
+        const clamped = Math.max(0, Math.min(DIAL_MAX_KMH, speedKmh));
+        const needleAngle = startAngle + (clamped / DIAL_MAX_KMH) * sweepAngle;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(needleAngle);
+
+        const tipLen = r - 12;
+        const tailLen = r * 0.22;
+
+        // Sombra do ponteiro
+        ctx.save();
+        ctx.translate(0, 3);
+        ctx.beginPath();
+        ctx.moveTo(-tailLen, -3.5);
+        ctx.lineTo(tipLen, -1);
+        ctx.lineTo(tipLen, 1);
+        ctx.lineTo(-tailLen, 3.5);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+        ctx.fill();
+        ctx.restore();
+
+        // Haste vermelha luminosa
+        ctx.beginPath();
+        ctx.moveTo(0, -3.1);
+        ctx.lineTo(tipLen, -0.9);
+        ctx.lineTo(tipLen, 0.9);
+        ctx.lineTo(0, 3.1);
+        ctx.closePath();
+        ctx.fillStyle = '#ff2424';
+        ctx.shadowColor = 'rgba(255, 36, 36, 0.85)';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+
+        // Contrapeso preto fosco
+        ctx.beginPath();
+        ctx.moveTo(-tailLen, -3.8);
+        ctx.lineTo(4, -3.3);
+        ctx.lineTo(4, 3.3);
+        ctx.lineTo(-tailLen, 3.8);
+        ctx.closePath();
+        ctx.fillStyle = '#18181d';
+        ctx.shadowBlur = 0;
+        ctx.fill();
+
+        // Calota central
+        const capR = Math.max(11, r * 0.105);
+        ctx.beginPath();
+        ctx.arc(0, 0, capR, 0, Math.PI * 2);
+        const capGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, capR);
+        capGrad.addColorStop(0, '#32323a');
+        capGrad.addColorStop(0.65, '#141418');
+        capGrad.addColorStop(1, '#08080a');
+        ctx.fillStyle = capGrad;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#42424c';
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      /* =========================================================================
+       * 5. ATUALIZAÇÃO DE DISPLAYS LCD VDO & FIS
+       * ========================================================================= */
+      function updateAllReadouts() {
+        const cleanSpd = state.targetSpeedKmh < NOISE_FLOOR_KMH ? 0 : state.targetSpeedKmh;
+        ui.digitalSpeed.textContent = Math.round(cleanSpd);
+
+        // Hodômetro total 6 dígitos inteiros (000000)
+        const totalWhole = Math.floor(state.totalOdoKm) % 1000000;
+        ui.lcdTotalOdo.textContent = String(totalWhole).padStart(6, '0');
+
+        // Trip parcial (000.0)
+        const tripMod = state.tripOdoKm % 1000;
+        ui.lcdTripOdo.textContent = tripMod.toFixed(1).padStart(5, '0');
+
+        // FIS: V. MÁX
+        ui.fisVmax.textContent = Math.round(state.maxSpeedKmh);
+
+        // FIS: V. MÉD em movimento
+        const avgKmh =
+          state.movingSeconds >= 1 ? state.movingDistanceKm / (state.movingSeconds / 3600) : 0;
+        ui.fisVavg.textContent = avgKmh.toFixed(1);
+
+        // FIS: TEMPO em movimento
+        ui.fisTime.textContent = formatHMS(state.movingSeconds);
+
+        // FIS: ALTITUDE / PRECISÃO / BÚSSOLA
+        ui.fisAlt.textContent =
+          state.altitudeM !== null && !isNaN(state.altitudeM) ? Math.round(state.altitudeM) : '--';
+        ui.fisAcc.textContent =
+          state.accuracyM !== null && !isNaN(state.accuracyM) ? `±${Math.round(state.accuracyM)}m` : '±--m';
+        ui.fisCompass.textContent = degToCompass(state.headingDeg);
+      }
+
+      function needleAnimationLoop() {
+        const delta = state.targetSpeedKmh - state.needleSpeedKmh;
+        if (Math.abs(delta) > 0.04) {
+          state.needleSpeedKmh += delta * 0.22;
+        } else {
+          state.needleSpeedKmh = state.targetSpeedKmh;
+        }
+        renderVdoDial(state.needleSpeedKmh);
+        requestAnimationFrame(needleAnimationLoop);
+      }
+
+      /* =========================================================================
+       * 6. INGESTÃO DE TELEMETRIA (GPS REAL OU SIMULAÇÃO)
+       * ========================================================================= */
+      function processTelemetryPacket({ speedKmh, lat, lon, altM, accM, headingDeg, tsMs }) {
+        const dtSec = state.lastTsMs
+          ? Math.max(0, Math.min(5, (tsMs - state.lastTsMs) / 1000))
+          : 0;
+
+        // Filtro de ruído GPS parado (< 1.5 km/h zera velocidade e não soma distância)
+        const cleanSpeed = speedKmh < NOISE_FLOOR_KMH ? 0 : speedKmh;
+        const goodAcc = accM === null || accM === undefined || accM <= MAX_ACCURACY_M;
+
+        let deltaKm = 0;
+
+        if (cleanSpeed > 0 && dtSec > 0) {
+          if (lat !== null && lon !== null && goodAcc) {
+            if (state.lastLat !== null && state.lastLon !== null) {
+              const d = haversineKm(state.lastLat, state.lastLon, lat, lon);
+              if (d < 0.25) {
+                deltaKm = d;
+              }
+            }
+          } else if (lat === null && lon === null) {
+            // Modo Simulação
+            deltaKm = (cleanSpeed / 3600) * dtSec;
+          }
+        }
+
+        if (deltaKm > 0) {
+          state.totalOdoKm += deltaKm;
+          state.tripOdoKm += deltaKm;
+          writeStoredFloat(STORAGE_ODO_TOTAL_KEY, state.totalOdoKm);
+          writeStoredFloat(STORAGE_ODO_TRIP_KEY, state.tripOdoKm);
+        }
+
+        if (cleanSpeed > MOVING_THRESHOLD_KMH && dtSec > 0) {
+          state.movingSeconds += dtSec;
+          state.movingDistanceKm += deltaKm > 0 ? deltaKm : (cleanSpeed / 3600) * dtSec;
+        }
+
+        if (cleanSpeed > state.maxSpeedKmh) {
+          state.maxSpeedKmh = cleanSpeed;
+        }
+
+        if (headingDeg !== null && headingDeg !== undefined && !isNaN(headingDeg) && cleanSpeed > 2) {
+          state.headingDeg = headingDeg;
+        } else if (
+          lat !== null &&
+          lon !== null &&
+          state.lastLat !== null &&
+          state.lastLon !== null &&
+          deltaKm > 0.003
+        ) {
+          state.headingDeg = calcBearingDeg(state.lastLat, state.lastLon, lat, lon);
+        }
+
+        if (altM !== null && altM !== undefined && !isNaN(altM)) {
+          state.altitudeM = altM;
+        }
+        if (accM !== null && accM !== undefined && !isNaN(accM)) {
+          state.accuracyM = accM;
+        }
+
+        state.targetSpeedKmh = cleanSpeed;
+        if (lat !== null && lon !== null && goodAcc) {
+          state.lastLat = lat;
+          state.lastLon = lon;
+        }
+        state.lastTsMs = tsMs;
+
+        updateAllReadouts();
+      }
+
+      /* =========================================================================
+       * 7. CONTROLES DE GPS REAL E SIMULAÇÃO
+       * ========================================================================= */
+      function stopGps() {
+        if (state.watchId !== null) {
+          navigator.geolocation.clearWatch(state.watchId);
+          state.watchId = null;
+        }
+        state.gpsActive = false;
+        state.lastTsMs = null;
+
+        ui.btnGps.textContent = 'INICIAR GPS';
+        ui.btnGps.className = 'ctrl-btn btn-gps-start';
+
+        if (!state.simActive) {
+          ui.gpsDot.className = 'status-dot';
+          ui.gpsStatusText.textContent = 'GPS OFF';
+          setScreenWakeLock(false);
+        }
+      }
+
+      function toggleGps() {
+        if (state.gpsActive) {
+          stopGps();
+          state.targetSpeedKmh = 0;
+          updateAllReadouts();
+          showBannerAlert('');
+          return;
+        }
+
+        if (state.simActive) stopSimulation();
+
+        if (window.location.protocol === 'file:') {
+          showBannerAlert('O Safari bloqueia GPS em arquivo local (file://). Hospede em HTTPS ou teste com SIMULAR.');
+        } else {
+          showBannerAlert('');
+        }
+
+        if (!('geolocation' in navigator)) {
+          showBannerAlert('Geolocalização indisponível neste navegador. Use o botão SIMULAR.');
+          return;
+        }
+
+        state.gpsActive = true;
+        state.lastLat = null;
+        state.lastLon = null;
+        state.lastTsMs = null;
+
+        ui.btnGps.textContent = 'PARAR GPS';
+        ui.btnGps.className = 'ctrl-btn btn-gps-stop';
+        ui.gpsDot.className = 'status-dot searching';
+        ui.gpsStatusText.textContent = 'BUSCANDO';
+        setScreenWakeLock(true);
+
+        state.watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            if (!state.gpsActive) return;
+            const c = pos.coords;
+            const acc = typeof c.accuracy === 'number' ? c.accuracy : null;
+
+            ui.gpsDot.className = 'status-dot active';
+            ui.gpsStatusText.textContent = acc !== null ? `±${Math.round(acc)}m` : 'GPS OK';
+            showBannerAlert('');
+
+            let spdKmh = 0;
+            if (c.speed !== null && c.speed !== undefined && !isNaN(c.speed)) {
+              spdKmh = c.speed * 3.6;
+            } else if (
+              state.lastLat !== null &&
+              state.lastTsMs &&
+              (acc === null || acc <= MAX_ACCURACY_M)
+            ) {
+              const dtH = ((pos.timestamp || Date.now()) - state.lastTsMs) / 3600000;
+              if (dtH > 0) {
+                spdKmh = haversineKm(state.lastLat, state.lastLon, c.latitude, c.longitude) / dtH;
+              }
+            }
+
+            processTelemetryPacket({
+              speedKmh: spdKmh,
+              lat: c.latitude,
+              lon: c.longitude,
+              altM: c.altitude,
+              accM: acc,
+              headingDeg: c.heading,
+              tsMs: pos.timestamp || Date.now(),
+            });
+          },
+          () => {
+            if (!state.gpsActive) return;
+            ui.gpsDot.className = 'status-dot error';
+            ui.gpsStatusText.textContent = 'SEM GPS';
+            showBannerAlert('Sem permissão ou sinal GPS. Verifique Ajustes > Privacidade > Localização no iPhone.');
+          },
+          { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+        );
+      }
+
+      function stopSimulation() {
+        if (state.simTimer) {
+          clearInterval(state.simTimer);
+          state.simTimer = null;
+        }
+        state.simActive = false;
+        state.targetSpeedKmh = 0;
+        state.lastTsMs = null;
+
+        ui.btnSim.textContent = 'SIMULAR';
+        ui.btnSim.classList.remove('active');
+
+        if (!state.gpsActive) {
+          ui.gpsDot.className = 'status-dot';
+          ui.gpsStatusText.textContent = 'GPS OFF';
+          setScreenWakeLock(false);
+        }
+        updateAllReadouts();
+      }
+
+      function toggleSimulation() {
+        if (state.simActive) {
+          stopSimulation();
+          return;
+        }
+
+        if (state.gpsActive) stopGps();
+        showBannerAlert('');
+
+        state.simActive = true;
+        state.simTimeSec = 0;
+        state.lastTsMs = Date.now();
+
+        ui.btnSim.textContent = 'PARAR SIM.';
+        ui.btnSim.classList.add('active');
+        ui.gpsDot.className = 'status-dot sim';
+        ui.gpsStatusText.textContent = 'SIMUL.';
+        setScreenWakeLock(true);
+
+        // Simulação realista de aceleração progressiva até 172 km/h, cruzeiro e frenagem
+        state.simTimer = setInterval(() => {
+          state.simTimeSec += 0.2;
+          const period = 30;
+          const t = state.simTimeSec % period;
+          let simSpd = 0;
+
+          if (t < 1.5) {
+            simSpd = 0;
+          } else if (t < 16) {
+            const prog = (t - 1.5) / 14.5;
+            simSpd = 172 * Math.pow(Math.sin((prog * Math.PI) / 2), 1.12);
+          } else if (t < 22) {
+            simSpd = 168 + Math.sin((t - 16) * 1.2) * 6;
+          } else {
+            const prog = (t - 22) / 8;
+            simSpd = Math.max(0, 165 * Math.pow(1 - prog, 1.45));
+          }
+
+          processTelemetryPacket({
+            speedKmh: simSpd,
+            lat: null,
+            lon: null,
+            altM: 64 + Math.sin(state.simTimeSec * 0.09) * 12,
+            accM: 4,
+            headingDeg: (65 + state.simTimeSec * 2.2) % 360,
+            tsMs: Date.now(),
+          });
+        }, 200);
+      }
+
+      /* =========================================================================
+       * 8. EVENTOS DE BOTÕES E MODAIS
+       * ========================================================================= */
+      ui.btnGps.addEventListener('click', toggleGps);
+      ui.btnSim.addEventListener('click', toggleSimulation);
+
+      // Pino físico VDO: zera apenas o Trip parcial (000.0)
+      ui.btnResetTrip.addEventListener('click', () => {
+        state.tripOdoKm = 0;
+        writeStoredFloat(STORAGE_ODO_TRIP_KEY, 0);
+        updateAllReadouts();
+      });
+
+      // Zerar V. MÁX individual
+      ui.btnResetVmax.addEventListener('click', () => {
+        state.maxSpeedKmh = state.targetSpeedKmh < NOISE_FLOOR_KMH ? 0 : state.targetSpeedKmh;
+        updateAllReadouts();
+      });
+
+      // RESET FIS: zera V. Máx, V. Méd e Tempo em movimento (preserva Hodômetro Total e Trip VDO)
+      ui.btnResetFis.addEventListener('click', () => {
+        state.maxSpeedKmh = state.targetSpeedKmh < NOISE_FLOOR_KMH ? 0 : state.targetSpeedKmh;
+        state.movingSeconds = 0;
+        state.movingDistanceKm = 0;
+        updateAllReadouts();
+      });
+
+      // Modal Editar Hodômetro Total VDO
+      ui.btnEditOdo.addEventListener('click', () => {
+        ui.inputOdo.value = Math.floor(state.totalOdoKm);
+        ui.modalOdo.classList.add('open');
+        setTimeout(() => ui.inputOdo.focus(), 60);
+      });
+
+      ui.btnCancelOdo.addEventListener('click', () => {
+        ui.modalOdo.classList.remove('open');
+      });
+
+      ui.btnSaveOdo.addEventListener('click', () => {
+        const val = parseInt(ui.inputOdo.value, 10);
+        if (Number.isFinite(val) && val >= 0 && val <= 999999) {
+          state.totalOdoKm = val;
+          writeStoredFloat(STORAGE_ODO_TOTAL_KEY, state.totalOdoKm);
+          updateAllReadouts();
+        }
+        ui.modalOdo.classList.remove('open');
+      });
+
+      // Modal Guia de Instalação iPhone
+      btnOpenInstall.addEventListener('click', () => {
+        ui.modalInstall.classList.add('open');
+      });
+
+      ui.btnCloseInstall.addEventListener('click', () => {
+        ui.modalInstall.classList.remove('open');
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && (state.gpsActive || state.simActive)) {
+          setScreenWakeLock(true);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeVdoCanvas();
+        renderVdoDial(state.needleSpeedKmh);
+      });
+
+      // Inicialização completa
+      detectStandaloneAndOffline();
+      registerOfflineServiceWorker();
+      resizeVdoCanvas();
+      updateAllReadouts();
+      requestAnimationFrame(needleAnimationLoop);
+    })();
+  </script>
+</body>
+</html>
